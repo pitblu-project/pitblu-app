@@ -231,6 +231,18 @@ All state and interpretation remain in the typed backend. React owns presentatio
 temporary form state and live invalidation only; TypeScript models API payloads and
 application SSE envelopes without reimplementing domain rules.
 
+GitHub Actions runs the backend checks on Python 3.11, 3.12 and 3.13 after each
+push and pull request.  It also runs the frontend tests, builds the production
+PWA, exercises browser navigation against mock data and checks the installed
+wheel over loopback.  No real thermometer or deployment is involved.  Inspect
+the repository's Actions tab for individual check results.
+The dependency installation also reports npm advisories.  Passing the test
+jobs does not establish that dependencies are free from known vulnerabilities.
+
+The hosted browser checks exercise the existing navigation assertions without
+comparing platform-dependent screenshot pixels.  Run the full visual suite
+separately for image comparison; the checked-in baselines are not modified by CI.
+
 ### Pitblu 0.3 operator workflow
 
 The 0.3 frontend replaces the proving UI across the complete primary workflow:
