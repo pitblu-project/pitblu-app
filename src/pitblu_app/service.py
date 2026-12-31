@@ -418,11 +418,9 @@ class CookService:
         update_current = False
         if assignment:
             measurement = self.store.require("measurements", assignment["measurement_id"])
-            update_current = (
-                measurement["current_observed_at"] is None
-                or datetime.fromisoformat(observed)
-                >= datetime.fromisoformat(measurement["current_observed_at"])
-            )
+            update_current = measurement["current_observed_at"] is None or datetime.fromisoformat(
+                observed
+            ) >= datetime.fromisoformat(measurement["current_observed_at"])
         try:
             with self.store.transaction() as db:
                 db.execute(

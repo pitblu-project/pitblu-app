@@ -127,11 +127,19 @@ def test_explicit_replacement_ends_conflicting_assignment_at_new_start(client):
     ).json()
     first = client.post(
         f"/api/v1/cooks/{cook['id']}/assignments",
-        json={"measurementId": first_measurement["id"], "coreDeviceId": "igrill", "probeChannel": 11},
+        json={
+            "measurementId": first_measurement["id"],
+            "coreDeviceId": "igrill",
+            "probeChannel": 11,
+        },
     ).json()
     second = client.post(
         f"/api/v1/cooks/{cook['id']}/assignments",
-        json={"measurementId": second_measurement["id"], "coreDeviceId": "igrill", "probeChannel": 11},
+        json={
+            "measurementId": second_measurement["id"],
+            "coreDeviceId": "igrill",
+            "probeChannel": 11,
+        },
     ).json()
 
     assignments = client.get(f"/api/v1/cooks/{cook['id']}/assignments").json()
